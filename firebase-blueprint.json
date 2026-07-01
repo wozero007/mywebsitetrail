@@ -1,0 +1,124 @@
+{
+  "entities": {
+    "GalleryImage": {
+      "title": "Gallery Image",
+      "description": "A photograph or graphite drawing in the system",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "titleKn": { "type": "string" },
+        "titleEn": { "type": "string" },
+        "desc": { "type": "string" },
+        "category": { "type": "string" },
+        "imageUrlCompressed": { "type": "string" },
+        "imageUrlOriginal": { "type": "string" },
+        "aspectRatio": { "type": "string" },
+        "isArchive": { "type": "boolean" }
+      },
+      "required": ["id", "titleKn", "titleEn", "desc", "category", "imageUrlCompressed", "imageUrlOriginal", "aspectRatio"]
+    },
+    "WritingItem": {
+      "title": "Writing Item",
+      "description": "An academic paper, poem, or story manuscript in the system",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "category": { "type": "string" },
+        "title": { "type": "string" },
+        "date": { "type": "string" },
+        "summary": { "type": "string" },
+        "content": { "type": "string" },
+        "layoutMode": { "type": "string" },
+        "solutions": {
+          "type": "array",
+          "description": "List of stepwise solution sheets for math problems"
+        }
+      },
+      "required": ["id", "category", "title", "date", "summary", "content", "layoutMode"]
+    },
+    "Announcement": {
+      "title": "Announcement",
+      "description": "News updates shown on the home page",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "date": { "type": "string" },
+        "title": { "type": "string" },
+        "desc": { "type": "string" },
+        "targetPage": { "type": "string" }
+      },
+      "required": ["id", "date", "title", "desc", "targetPage"]
+    },
+    "CVProfile": {
+      "title": "CV Profile",
+      "description": "Personal details and contact info displayed in the CV sidebar",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "role": { "type": "string" },
+        "affiliation": { "type": "string" },
+        "researchDomain": { "type": "string" },
+        "supervisors": { "type": "string" },
+        "languages": { "type": "string" },
+        "coordinates": { "type": "string" },
+        "timelineRegistration": { "type": "string" },
+        "timelineSubmission": { "type": "string" }
+      },
+      "required": ["name", "role", "affiliation", "researchDomain", "supervisors"]
+    },
+    "CVSimpleBlock": {
+      "title": "CV Simple Block",
+      "description": "General text blocks or array items for CV sections",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "type": { "type": "string" },
+        "title": { "type": "string" },
+        "subtitle": { "type": "string" },
+        "date": { "type": "string" },
+        "desc": { "type": "string" },
+        "meta": { "type": "string" }
+      },
+      "required": ["id", "type", "title"]
+    },
+    "SiteSettings": {
+      "title": "Site Settings",
+      "description": "General settings and customized static texts across the site",
+      "type": "object",
+      "properties": {
+        "homeHeaderTitle": { "type": "string" },
+        "homeHeaderDesc": { "type": "string" },
+        "photoHeaderDesc": { "type": "string" },
+        "drawingsHeaderDesc": { "type": "string" },
+        "writingsHeaderDesc": { "type": "string" }
+      },
+      "required": []
+    }
+  },
+  "firestore": {
+    "/gallery/{imageId}": {
+      "schema": "GalleryImage",
+      "description": "Photographs and sketches items"
+    },
+    "/writings/{writingId}": {
+      "schema": "WritingItem",
+      "description": "Writings and mathematical solution indices"
+    },
+    "/announcements/{announcementId}": {
+      "schema": "Announcement",
+      "description": "Home page updates"
+    },
+    "/cv/profile": {
+      "schema": "CVProfile",
+      "description": "Profile data for CV page sidebar"
+    },
+    "/cv/sections/{sectionId}": {
+      "schema": "CVSimpleBlock",
+      "description": "Historical CV items"
+    },
+    "/siteSettings/texts": {
+      "schema": "SiteSettings",
+      "description": "Static home texts and subtitles editing"
+    }
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "name": "Academic Portfolio & Gallery",
+  "description": "An academic portfolio and creative showcase for a mathematics researcher, featuring papers, writing collections, responsive photography galleries, sketch art, and math equation compilation.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,63 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    
+    // Global Safety Net Default-Deny Catch-All
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // Core Security helper primitives
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    // Admin authorization restricted exclusively to verified Google Auth: manjuoffi@gmail.com
+    function isAdmin() {
+      return isSignedIn() &&
+             request.auth.token.email == "manjuoffi@gmail.com" &&
+             request.auth.token.email_verified == true;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+
+);
+    }
+
+    // Rules for Gallery (Photos & Sketches)
+    match /gallery/{imageId} {
+      allow read: if true;
+      allow write: if isAdmin() && isValidId(imageId);
+    }
+
+    // Rules for Writings (Poetic, Stories, Math Documents)
+    match /writings/{writingId} {
+      allow read: if true;
+      allow write: if isAdmin() && isValidId(writingId);
+    }
+
+    // Rules for News & Announcements
+    match /announcements/{announcementId} {
+      allow read: if true;
+      allow write: if isAdmin() && isValidId(announcementId);
+    }
+
+    // Rules for CV Data (Profile and Timeline Blocks)
+    match /cv {
+      match /profile {
+        allow read: if true;
+        allow write: if isAdmin();
+      }
+      match /sections/items/{itemId} {
+        allow read: if true;
+        allow write: if isAdmin() && isValidId(itemId);
+      }
+    }
+
+    // Rules for Editorial General Subtitles
+    match /siteSettings/texts {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+  }
+}

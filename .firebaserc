@@ -1,0 +1,17 @@
+{
+  "projects": {
+    "default": "manjunathamr-in"
+  },
+  "targets": {
+    "manjunathamr-in": {
+      "hosting": {
+        "dev": [
+          "manjunathamr-dev"
+        ],
+        "prod": [
+          "manjunathamr-in"
+        ]
+      }
+    }
+  }
+}

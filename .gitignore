@@ -1,0 +1,35 @@
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+
+# Firebase cache
+.firebase/
+
+
+# Extracted hosting releases
+dev-extracted/
+
+# Scratch / temp files
+scratch/
+temp_original/
+*.cjs
+
+# Environment variables
+.env
+.env.*
+
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# IDE
+.vscode/
+*.swp
+*.swo
+
+# Logs
+*.log
+npm-debug.log*
