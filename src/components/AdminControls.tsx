@@ -19,6 +19,23 @@ export const AdminControls: React.FC = () => {
 
   if (!isAdmin) return null;
 
+  // Dev build info from GitHub Actions CI
+  const buildTimestamp = import.meta.env.VITE_BUILD_TIMESTAMP;
+  const buildCommit = import.meta.env.VITE_BUILD_COMMIT;
+  const isDevSite = typeof window !== 'undefined' && 
+    (window.location.hostname.includes('dev') || 
+     window.location.hostname.includes('localhost') || 
+     window.location.hostname.includes('127.0.0.1'));
+
+  const formattedTime = buildTimestamp 
+    ? new Date(buildTimestamp).toLocaleString('en-IN', { 
+        timeZone: 'Asia/Kolkata', 
+        day: '2-digit', month: 'short', year: 'numeric',
+        hour: '2-digit', minute: '2-digit', second: '2-digit',
+        hour12: true
+      })
+    : null;
+
   return (
     <>
       <div 
@@ -91,6 +108,27 @@ export const AdminControls: React.FC = () => {
           <LogOut className="w-4 h-4" />
         </button>
       </div>
+
+      {/* Dev Deployment Timestamp — only visible on dev site, below admin bar */}
+      {isDevSite && (
+        <div 
+          id="dev-build-info"
+          className="fixed bottom-20 left-1/2 -translate-x-1/2 z-50 bg-amber-950/90 border border-amber-800/50 text-amber-200 rounded-full py-1.5 px-4 shadow-lg flex items-center space-x-2 backdrop-blur-sm"
+        >
+          <span className="w-1.5 h-1.5 rounded-full bg-amber-400 shrink-0"></span>
+          <span className="text-[9px] uppercase font-mono tracking-wider font-bold text-amber-400/80 select-none">
+            DEV BUILD
+          </span>
+          <span className="text-[10px] font-mono text-amber-200/90">
+            {formattedTime || 'local dev'}
+          </span>
+          {buildCommit && (
+            <span className="text-[9px] font-mono text-amber-500/70">
+              #{buildCommit.slice(0, 7)}
+            </span>
+          )}
+        </div>
+      )}
 
       {siteSettingsTab && (
         <SiteSettingsEditModal 
